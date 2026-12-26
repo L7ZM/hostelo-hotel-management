@@ -4,7 +4,9 @@ Hostelo is a fictional boutique hotel booking and operations app built with Angu
 
 ## Try the demo
 
-The hosted URL will be listed here after deployment and live verification. Use fictional details when creating a guest account. Confirmations, invoices, and payment status are simulated. Staff credentials are issued privately.
+[Open the live Hostelo demo](https://autopilot-pawing-transform.ngrok-free.dev/)
+
+The demo runs on Wispbyte Free with a dedicated Neon PostgreSQL database. Its assigned ngrok HTTPS address stays the same after a restart. On a first visit, ngrok may show a **Visit Site** screen. Use fictional details when creating a guest account. Confirmations, invoices, and payment status are simulated. Staff credentials are issued privately.
 
 ### Guest walkthrough
 
@@ -31,6 +33,29 @@ The [visual comparison](docs/before-after.svg) shows the earlier local baseline 
 
 [What changed and how it was verified](docs/deploy-demo.md)
 
+## Architecture
+
+| Layer | Responsibility |
+| --- | --- |
+| Angular and TypeScript | Guest room search and booking, profile, invoices, and staff operations. The hosting build calls Spring Boot on the same origin. |
+| Spring Boot and Spring Security | REST API, session authentication, guest and staff authorization, reservation validation, and invoice generation. |
+| PostgreSQL on Neon | Rooms, users, availability, extras, reservations, invoices, and payment state. The Java client verifies both the certificate and hostname. |
+| Wispbyte | Runs the packaged application on Java 21. Spring Boot serves the compiled Angular app and API from the same JAR. |
+
+The guest submits a pending reservation. A staff member confirms it, which issues an invoice. Confirmation and payment are separate actions. Staff can record payment and download the PDF. Guests can see invoice details for their own reservations.
+
+## Engineering decisions
+
+- **Keep account changes predictable.** Profile edits update the account while the session stays active. A password change invalidates sessions so old sign-ins cannot continue using the account.
+- **Enforce permissions in the API.** Staff actions require a staff role. Guest reservation and invoice requests are checked against the authenticated account.
+- **Validate bookings on the server.** The calendar gives immediate feedback, while the API validates dates and protects against conflicting reservations even when clients submit concurrently.
+- **Keep the deployable demo self-contained.** The hosting build serves Angular and Spring Boot from one origin. The readiness check at `/healthz` verifies a real database query before the service is considered available.
+- **Make the redesign usable at narrow widths.** The booking and staff views preserve readable labels, reachable actions, and room image space on small screens. Local images use responsive formats and below-the-fold loading.
+
+### Live verification
+
+On December 26, 2026, the HTTPS deployment passed a date-based availability search, fictional guest registration and sign-in, reservation submission, and staff confirmation in the browser. The guest could retrieve the issued invoice, and the staff PDF opened in Chrome. The invoice remained unpaid after confirmation, as expected. These checks used fictional data only.
+
 ## Run locally
 
 Requirements are Node.js 22, Java 21, Maven 3.9, PostgreSQL 16, Python 3, and PowerShell 7 for the Windows demo launcher. Chrome is used for the browser suite.
@@ -47,9 +72,22 @@ cd ../..
 
 Choose a temporary staff password when prompted. Open [the local app](http://localhost:4200/) and use **staff@example.invalid** for staff access. Register a fictional guest in a second browser session. The launcher uses a disposable PostgreSQL database. Use `./demo.ps1 -BrowserTest` on a fresh instance to run the automated guest and staff flow.
 
-## Deploy on Render and Neon
+## Deployment
 
-The [deployment guide](docs/deploy-demo.md) covers the environment variables, readiness endpoint, seed behavior, and browser tests. The Docker build packages the Angular app and Spring Boot API into one service. Render runs the web service and Neon runs PostgreSQL. The Blueprint uses the Free plan and manual deploys. The service can sleep when idle.
+The live demo uses the [Wispbyte launcher](start-hostelo.sh). It downloads the release JAR on first start, checks its SHA-256 digest, reads deployment secrets from the server environment file, and starts the app with a constrained Java heap. Keep the database connection string, JWT secret, and seed passwords in the hosting dashboard. Use the dedicated demo database so the seed cannot affect real property data.
+
+For the free HTTPS endpoint, the launcher reads `NGROK_AUTHTOKEN` from the private Wispbyte environment file and `HOSTELO_NGROK_URL` from the startup configuration. Set the URL to the development domain assigned to your ngrok account. The agent reconnects to that address after Wispbyte restarts and forwards traffic to Hostelo on loopback. Wait for `/healthz` to return HTTP 200 before starting a walkthrough. The address stays assigned to the account, while availability still depends on Wispbyte, Neon, ngrok quotas, and the free host's periodic login requirement.
+
+The repository also includes a Docker build and an optional Render Blueprint. The [deployment guide](docs/deploy-demo.md) covers that configuration, database settings, seed behavior, and local and hosted browser checks.
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [front/angular](front/angular) | Angular app, unit tests, and browser checks |
+| [Back](Back) | Spring Boot API, persistence, and backend tests |
+| [docs](docs) | Deployment, before-and-after illustration, and media credits |
+| [HARDENING.md](HARDENING.md) | Security and reliability changes from the original review |
 
 ## Credits and scope
 

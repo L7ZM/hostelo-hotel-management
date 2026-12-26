@@ -3,5 +3,9 @@ footer {
  padding:var(--l) var(--gutter);border-top:var(--rule);font-size:var(--small)
 }
 .signature{font:500 1.75rem var(--display);letter-spacing:-.04em;text-decoration:none}
-a:last-child{margin-left:auto}
-@media(max-width:540px){footer{gap:var(--m)}span:not(.signature){order:3;flex-basis:100%}}
+nav{display:flex;align-items:center;flex-wrap:wrap;column-gap:var(--l);margin-inline-start:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:540px){
+ footer{gap:var(--m)}
+ nav{flex-basis:100%;margin-inline-start:0;column-gap:var(--m)}
+}
