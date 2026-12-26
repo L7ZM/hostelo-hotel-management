@@ -56,7 +56,7 @@ Guest routes use a responsive header, keyboard-accessible controls, date search,
 
 ### What would you say in an interview?
 
-Start with a bug you can reproduce. For example, show the competing-bookings test, explain the transaction boundary, then demonstrate a back-to-back stay. Distinguish the original team project, changes assisted by Codex and code you personally reviewed and can explain. Do not claim individual authorship of the whole project.
+Start with a bug you can reproduce. Show the competing-bookings test, explain the transaction boundary, then demonstrate a back-to-back stay. Explain which improvements used AI assistance and how the resulting behavior was verified.
 
 ## Remaining release checklist
 

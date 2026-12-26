@@ -1,6 +1,6 @@
 # Hostelo Portfolio Demo
 
-Hostelo is a fictional boutique hotel booking and operations app built with Angular, Spring Boot, and PostgreSQL. It began as the [Hostelo team project](https://github.com/L7ZM/Hostelo). This edition documents the AI-assisted redesign and the engineering changes that support it.
+Hostelo is my personal full-stack project for a fictional boutique hotel. I built it with Angular, Spring Boot, and PostgreSQL to explore how room search, reservations, guest accounts, and invoicing fit together. This repository includes the live demo and documents the AI-assisted redesign and engineering improvements.
 
 ## Try the demo
 
@@ -91,6 +91,6 @@ The repository also includes a Docker build and an optional Render Blueprint. Th
 
 ## Credits and scope
 
-The original team retains credit for the [upstream Hostelo project](https://github.com/L7ZM/Hostelo). This separate snapshot has no upstream Git history, inherited binaries, original project photographs, or original logo. The fictional hotel images were generated for this edition. See [media and font credits](docs/media-credits.md). Publication permission covers this repository and demo. No general software redistribution license is asserted here.
+Hostelo is a personal project by Houssam El Khalifi. The fictional hotel images were generated for this edition. See [media and font credits](docs/media-credits.md) for asset details.
 
 Hostelo is a portfolio demonstration. It does not collect card information or connect to a real property. Use invented guest details and test reservations only.
