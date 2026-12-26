@@ -7,3 +7,6 @@
 *.dump
 node_modules/
 .angular/
+front/angular/dist/
+front/angular/output/
+Back/target/

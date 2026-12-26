@@ -1,6 +1,6 @@
-# Hostelo portfolio demo on Render and Neon
+# Optional deployment on Render and Neon
 
-The deployment uses one free Render Docker web service. Spring Boot serves the Angular build and the API over the same origin. Neon stores the fictional catalog, reservations and invoices in PostgreSQL.
+The public demo runs on Wispbyte. This guide covers the alternative Render Docker setup. Spring Boot serves Angular and the API over the same origin. Neon stores the fictional catalog, reservations, and invoices in PostgreSQL.
 
 ## Local verification
 
