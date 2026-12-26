@@ -5,7 +5,7 @@ umask 077
 
 jar_file=${HOSTELO_JAR_FILE:-main.jar}
 if [[ "$jar_file" == main.jar && ! -f main.jar ]]; then
-    curl -fsSL --retry 3 'https://github.com/L7ZM/hostelo-portfolio-demo/releases/download/demo-v1/main.jar' -o main.jar.download
+    curl -fsSL --retry 3 'https://github.com/L7ZM/hostelo-hotel-management/releases/download/demo-v1/main.jar' -o main.jar.download
     printf '%s  %s\n' '3f88cd667c1f4eb2bef7970003bc51dd35bea03534932e56d7f0c8cc999f75e3' main.jar.download | sha256sum -c -
     mv main.jar.download main.jar
 fi
