@@ -5,3 +5,4 @@
 *.key
 *.p12
 *.dump
+node_modules/
