@@ -18,7 +18,7 @@ if [[ -n "${NEON_DATABASE_URL:-}" ]]; then
     connection=${NEON_DATABASE_URL#postgresql://}
     credentials=${connection%%@*}
     endpoint=${connection#*@}
-    export DB_URL="jdbc:postgresql://${endpoint%%\?*}?sslmode=verify-full&user=${credentials%%:*}&password=${credentials#*:}"
+    export DB_URL="jdbc:postgresql://${endpoint%%\?*}?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory&user=${credentials%%:*}&password=${credentials#*:}"
     export DB_USERNAME= DB_PASSWORD=
     unset NEON_DATABASE_URL
 fi
