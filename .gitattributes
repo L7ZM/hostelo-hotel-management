@@ -1,1 +1,2 @@
 docker-entrypoint.sh text eol=lf
+start-hostelo.sh text eol=lf
