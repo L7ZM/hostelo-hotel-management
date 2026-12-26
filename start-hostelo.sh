@@ -29,9 +29,9 @@ if [[ "${HOSTELO_QUICK_TUNNEL:-false}" == true ]]; then
             'https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64' \
             -o cloudflared.download
         printf '%s  %s\n' "$tunnel_checksum" cloudflared.download | sha256sum -c -
-        chmod 700 cloudflared.download
         mv cloudflared.download cloudflared
     fi
+    chmod 700 cloudflared
     export SERVER_ADDRESS=127.0.0.1
     env -i PATH="$PATH" HOME="$HOME" GOMEMLIMIT=48MiB ./cloudflared tunnel --no-autoupdate \
         --protocol http2 --url "http://127.0.0.1:$PORT" &
