@@ -1,0 +1,137 @@
+header,
+.brand,
+nav,
+.primary,
+.account {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: var(--base) var(--gutter);
+  gap: var(--zone-gap);
+  border-bottom: var(--rule);
+  white-space: nowrap;
+}
+a {
+  text-decoration: none;
+}
+.brand {
+  gap: var(--m);
+  font: 500 2.25rem/1 var(--display);
+  letter-spacing: -0.045em;
+}
+nav {
+  flex: 1;
+}
+.menu-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--zone-gap);
+  font-weight: 500;
+}
+.primary {
+  gap: var(--nav-gap);
+  margin-inline: auto;
+}
+.account {
+  gap: var(--l);
+}
+nav a:not(.action),
+button {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  min-height: var(--hit);
+  padding: var(--s) var(--nav-pad);
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+}
+nav a:not(.action):is(:hover, .current),
+button:hover {
+  border-color: var(--bronze);
+  color: var(--sage);
+}
+.toggle {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+@media (max-width: 80rem) {
+  header {
+    justify-content: space-between;
+    gap: var(--s);
+    position: relative;
+    z-index: 20;
+    background: var(--linen);
+  }
+  .toggle {
+    display: flex;
+  }
+  .scrim,
+  nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      transform var(--sheet),
+      opacity var(--sheet);
+  }
+  .scrim {
+    display: block;
+    left: 0;
+    height: calc(100dvh - 5rem);
+    background: var(--shade);
+  }
+  nav {
+    width: min(100%, 28rem);
+    max-height: calc(100dvh - 5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--linen);
+    transform: translateY(-1rem);
+    border-top: var(--rule);
+    padding: var(--base) var(--l) var(--xl);
+    display: block;
+  }
+  .sheet-open .scrim,
+  nav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .menu-content,
+  .primary,
+  .account {
+    display: block;
+  }
+  nav a:not(.action),
+  nav button {
+    width: 100%;
+    min-height: 3.5rem;
+    border-bottom: var(--rule);
+    padding-inline: 0;
+  }
+  nav .current {
+    color: var(--sage);
+    font-weight: 600;
+  }
+  .account {
+    margin-top: var(--base);
+  }
+  .action {
+    width: 100%;
+    margin-top: var(--base);
+  }
+  .primary a {
+    font: 400 1.6rem var(--display);
+  }
+  header:not(.sheet-open) :is(.scrim,nav) {
+    pointer-events: none;
+  }
+}

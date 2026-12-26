@@ -1,0 +1,190 @@
+<div class="flex">
+  <!-- Form Section (Left Half) -->
+  <div class="col-6 form-section flex flex-column justify-content-center">
+    <div class="form-container small-form">
+      <div class="text-center">
+        <!-- Larger Logo -->
+        <a routerLink="/" class="d-flex justify-content-center mb-3">
+          <span class="wordmark"><span class="monogram" aria-hidden="true"></span>Hostelo</span>
+        </a>
+        <h1>Create account</h1>
+      </div>
+
+      <!-- Error Message -->
+      <p-message
+        *ngIf="errorMsg"
+        severity="error"
+        [text]="errorMsg"
+        styleClass="mb-1 w-full"
+      ></p-message>
+
+      <!-- Form Elements -->
+      <form #form="ngForm" (ngSubmit)="createAccount()">
+        <!-- Nom and Prenom Fields -->
+        <div class="field-row">
+          <div class="field">
+            <label for="nom">Last name</label>
+            <input
+              [(ngModel)]="customer.nom"
+              id="nom"
+              name="nom"
+              pInputText
+              placeholder="Example" autocomplete="family-name"
+              type="text"
+              class="w-full"
+              required
+              #nom="ngModel"
+              [ngClass]="{ 'error-border': nom.touched && nom.invalid }"
+            />
+            <div *ngIf="nom.touched && nom.invalid" class="error-message">
+              <small>Last name is required.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="prenom">First name</label>
+            <input
+              [(ngModel)]="customer.prenom"
+              id="prenom"
+              name="prenom"
+              pInputText
+              placeholder="Jane" autocomplete="given-name"
+              type="text"
+              class="w-full"
+              required
+              #prenom="ngModel"
+              [ngClass]="{ 'error-border': prenom.touched && prenom.invalid }"
+            />
+            <div *ngIf="prenom.touched && prenom.invalid" class="error-message">
+              <small>First name is required.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            [(ngModel)]="customer.email"
+            id="email"
+            name="email"
+            pInputText
+            placeholder="guest@example.invalid"
+            type="email"
+            class="w-full"
+            required
+            #email="ngModel"
+            [ngClass]="{ 'error-border': email.touched && email.invalid }"
+          />
+          <div *ngIf="email.touched && email.invalid" class="error-message">
+            <small *ngIf="email.errors?.['required']">Email is required.</small>
+            <small *ngIf="email.errors?.['email']">Invalid email format.</small>
+          </div>
+        </div>
+
+        <!-- Telephone and Date de Naissance Fields in One Row -->
+        <div class="field-row">
+          <div class="field">
+            <label for="telephone">Phone</label>
+            <input
+              [(ngModel)]="customer.telephone"
+              id="telephone"
+              name="telephone"
+              pInputText
+              placeholder="07 07 07 07 07"
+              type="text"
+              class="w-full"
+              required
+              #telephone="ngModel"
+              [ngClass]="{ 'error-border': telephone.touched && telephone.invalid }"
+            />
+            <div *ngIf="telephone.touched && telephone.invalid" class="error-message">
+              <small>Telephone is required.</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dateNaissance">Date of birth</label>
+            <input
+              [(ngModel)]="customer.dateNaissance"
+              id="dateNaissance"
+              name="dateNaissance"
+              pInputText
+              type="date"
+              class="w-full"
+              required
+              #dateNaissance="ngModel"
+              [ngClass]="{ 'error-border': dateNaissance.touched && dateNaissance.invalid }"
+            />
+            <div *ngIf="dateNaissance.touched && dateNaissance.invalid" class="error-message">
+              <small>Date of birth is required.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adresse Field -->
+        <div class="field">
+          <label for="adresse">Address</label>
+          <input
+            [(ngModel)]="customer.adresse"
+            id="adresse"
+            name="adresse"
+            pInputText
+            placeholder="123 Example Street"
+            type="text"
+            class="w-full"
+            required
+            #adresse="ngModel"
+            [ngClass]="{ 'error-border': adresse.touched && adresse.invalid }"
+          />
+          <div *ngIf="adresse.touched && adresse.invalid" class="error-message">
+            <small>Address is required.</small>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            [(ngModel)]="customer.password"
+            id="password"
+            name="password"
+            pInputText
+            placeholder="Password"
+            type="password"
+            class="w-full"
+            required
+            minlength="8" autocomplete="new-password"
+            #password="ngModel"
+            [ngClass]="{ 'error-border': password.touched && password.invalid }"
+          />
+          <div *ngIf="password.touched && password.invalid" class="error-message">
+            <small *ngIf="password.errors?.['required']">Password is required.</small>
+            <small *ngIf="password.errors?.['minlength']">Password must be at least 8 characters.</small>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          pButton
+          label="Create account"
+          class="w-full"
+          type="submit"
+          [disabled]="form.invalid || busy"
+        ></button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="text-center mt-3">
+        <a routerLink="/login" class="login-link">Already have an account? <span>Log in  here!</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Section (Right Half) -->
+  <div class="col-6 right-container flex flex-column justify-content-center align-items-center">
+    <img
+      class="background"
+      src="assets/photos/skyline.webp" srcset="assets/photos/skyline-sm.webp 480w, assets/photos/skyline.webp 512w" sizes="50vw" width="720" height="960" loading="eager" fetchpriority="high"
+      alt=""
+    />
+  </div>
+</div>

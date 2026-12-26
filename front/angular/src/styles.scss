@@ -1,0 +1,679 @@
+@use 'tokens';
+@use 'booking';
+@use 'layout';
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font: var(--base)/1.5 var(--ui);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--sage);
+  --p-primary-color: var(--sage);
+  --p-primary-hover-color: var(--deep);
+  --p-highlight-background: var(--positive-bg);
+  --p-highlight-color: var(--sage);
+  --p-content-border-color: var(--line);
+  --p-content-background: var(--linen);
+  --p-text-color: var(--ink);
+  --p-form-field-focus-border-color: var(--sage);
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.p-dialog-title,
+.wordmark {
+  font: 400 var(--sub)/1.1 var(--display);
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: var(--title);
+  margin-bottom: var(--l);
+}
+h3,
+.p-dialog-title {
+  font-size: 1.5rem;
+}
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+a {
+  color: var(--sage);
+  text-underline-offset: var(--xs);
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--stone);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  max-width: 100%;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color var(--motion),
+    background-color var(--motion),
+    border-color var(--motion);
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+  background: var(--stone);
+  color: var(--muted);
+  border-color: var(--line);
+  opacity: 1;
+}
+:focus-visible {
+  outline: 3px solid var(--sage) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper) !important;
+}
+.action,
+.btn,
+.p-button,
+.btn-book,
+.btn-facture,
+.btn-cancel,
+.book,
+.searchbar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s);
+  border: 1px solid var(--sage);
+  background: var(--sage);
+  color: var(--paper);
+  box-shadow: none;
+  padding: var(--m) var(--l);
+  border-radius: var(--radius);
+  min-height: 44px;
+  font: 600 var(--base)/1.25 var(--ui);
+  text-decoration: none;
+  &:hover:not(:disabled) {
+    background: var(--deep);
+    color: var(--paper);
+    border-color: var(--deep);
+  }
+}
+.p-button-text,
+.p-button-outlined,
+.btn-alt-secondary,
+.btn-cancel,
+.cancel,
+.searchbar .secondary {
+  background: transparent;
+  color: var(--sage);
+  border-color: var(--edge);
+}
+.p-button-danger,
+.btn-cancel {
+  color: var(--dirty);
+  background: var(--negative-bg);
+  border-color: transparent;
+}
+.p-button-icon-only,
+.btn-sm {
+  padding: var(--s);
+  min-width: 40px;
+  min-height: 40px;
+}
+input:not([type='checkbox'], [type='radio'], [type='file']),
+textarea,
+.p-select,
+.p-multiselect {
+  border: 1px solid var(--field-edge);
+  background: var(--linen);
+  color: var(--ink);
+  min-width: 0;
+  padding: var(--s) var(--m);
+  min-height: 44px;
+  border-radius: var(--radius);
+  width: 100%;
+  box-shadow: none;
+}
+.p-select,
+.p-multiselect {
+  padding: 0;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--xs);
+}
+.flex,
+.field-row,
+.actions,
+.dialog-footer,
+.btn-group {
+  display: flex;
+  gap: var(--s);
+}
+.align-items-center {
+  align-items: center;
+}
+.w-full {
+  width: 100%;
+}
+.mr-2 {
+  margin-right: var(--s);
+}
+.text-center {
+  text-align: center;
+}
+.wordmark {
+  font-size: 2rem;
+  color: var(--ink);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--base);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-size: var(--label);
+  color: var(--sage);
+  font-weight: 600;
+}
+.eyebrow:before {
+  content: '';
+  width: var(--xxl);
+  height: 1px;
+  background: currentColor;
+}
+.form-section,
+.right-container {
+  flex: 1;
+  min-width: 0;
+}
+.form-section {
+  padding: var(--xl) 5vw;
+  min-height: 90svh;
+  flex-direction: column;
+  justify-content: center;
+}
+.form-container {
+  width: 100%;
+  max-width: 30rem;
+  margin: auto;
+}
+.form-container h1 {
+  font-size: var(--sub);
+  margin-block: var(--xl);
+}
+.form-container a:has(.wordmark) {
+  text-decoration: none;
+}
+.field,
+.p-field,
+.mb-4 {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: var(--base);
+}
+.error-message,
+.error-msg,
+.invalid-feedback {
+  color: var(--dirty);
+}
+.signup-button,
+.login-link {
+  display: block;
+  margin-top: var(--l);
+  text-align: center;
+}
+.right-container {
+  position: relative;
+}
+.right-container img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.p-dialog {
+  max-width: 94vw;
+  border: var(--rule);
+  border-radius: var(--radius);
+  box-shadow: none;
+  background: var(--linen);
+}
+.p-dialog-header,
+.p-dialog-content,
+.p-dialog-footer {
+  padding: var(--l);
+  color: var(--ink);
+  background: var(--linen);
+}
+.p-dialog-header {
+  border-bottom: var(--rule);
+}
+.p-dialog-content {
+  overflow-wrap: anywhere;
+}
+.p-dialog .p-inputnumber {
+  max-width: 100%;
+}
+.dialog-footer,
+.actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: var(--l);
+}
+.p-toast {
+  max-width: calc(100vw - 36px);
+}
+.p-galleria {
+  border: none;
+  border-radius: 0;
+}
+.p-galleria img {
+  aspect-ratio: 3/2;
+  height: auto;
+}
+.p-datatable .p-galleria {
+  width: 9rem;
+}
+.p-dialog .p-galleria img {
+  height: 12rem;
+}
+h1,
+h2,
+h3,
+.p-tag,
+button {
+  font-variant-numeric: tabular-nums;
+}
+.p-galleria-item-prev-button,
+.p-galleria-item-next-button {
+  background: var(--deep);
+  color: var(--paper);
+  border-radius: var(--radius);
+}
+.workspace-title {
+  font-size: var(--sub);
+  margin: var(--xl) 0;
+}
+.card,
+.block,
+.main-container {
+  min-width: 0;
+}
+.p-toolbar,
+.p-datatable-header,
+.p-paginator {
+  background: transparent;
+  border: none;
+  padding: var(--base) 0;
+  border-radius: 0;
+}
+.p-datatable-header {
+  padding: 0;
+}
+.p-datatable-table-container,
+.table-responsive {
+  max-height: 68vh;
+  overflow: auto;
+  border-block: var(--rule);
+}
+.p-datatable-table-container,
+.table-responsive {
+  table {
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    padding: var(--m);
+    text-align: left;
+    border-bottom: var(--rule);
+    color: var(--ink);
+    background: var(--linen);
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--stone);
+    z-index: 2;
+    font-weight: 600;
+  }
+  tbody tr:is(:hover, :focus-within) td {
+    background: var(--linen);
+  }
+  td:last-child {
+    white-space: nowrap;
+  }
+}
+.status,
+.p-tag {
+  display: inline-block;
+  padding: var(--xs) var(--s);
+  border-radius: var(--radius);
+  font: 600 var(--small)/1.25 var(--ui);
+  background: var(--waiting-bg);
+  color: var(--maintenance);
+}
+.confirmed,
+.p-tag-success,
+.status[data-state='DISPONIBLE'] {
+  background: var(--positive-bg);
+  color: var(--confirmed);
+}
+.status[data-state='OCCUPEE'] {
+  background: var(--occupied-bg);
+  color: var(--occupied);
+}
+.status[data-state='SALE'] {
+  background: var(--negative-bg);
+  color: var(--dirty);
+}
+@media (max-width: 720px) {
+  .right-container {
+    display: none;
+  }
+  .form-section {
+    padding: var(--l) 6vw;
+  }
+  .field-row {
+    display: block;
+  }
+  .p-dialog {
+    min-width: 92vw;
+  }
+  .p-dialog-header,
+  .p-dialog-content,
+  .p-dialog-footer {
+    padding: var(--base);
+  }
+  .p-toolbar {
+    gap: var(--m);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.p-paginator .p-select {
+  width: auto;
+  min-width: 5rem;
+}
+.p-paginator button {
+  border-radius: var(--radius);
+}
+.p-paginator-page-selected {
+  background: var(--positive-bg);
+  color: var(--sage);
+}
+.p-paginator button:disabled {
+  background: transparent;
+}
+.p-dialog .p-inputnumber {
+  width: 100%;
+}
+.p-datatable th .flex {
+  white-space: nowrap;
+}
+.p-datatable td {
+  overflow-wrap: anywhere;
+}
+.p-slider-range {
+  background: var(--sage);
+}
+.p-slider-handle {
+  border-color: var(--sage);
+}
+.p-dialog .p-multiselect {
+  max-width: 100%;
+}
+.p-select-option-selected,
+.p-multiselect-option-selected {
+  background: var(--positive-bg);
+  color: var(--sage);
+}
+
+.photo-frame,
+.p-galleria-item {
+  display: block;
+  overflow: hidden;
+  background: var(--stone);
+}
+.photo-frame img,
+.p-galleria-item img {
+  transition: transform var(--photo-motion);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-frame:hover img,
+  .p-galleria-item:hover img {
+    transform: scale(var(--photo-zoom));
+  }
+}
+.status,
+.p-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s);
+  padding: 0;
+  background: transparent;
+}
+.status::before,
+.p-tag::before {
+  content: '';
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentColor;
+}
+.status[data-state] {
+  background: transparent;
+}
+.feedback {
+  padding: var(--m) var(--base);
+  border-left: 3px solid currentColor;
+  color: var(--confirmed);
+  background: var(--positive-bg);
+}
+.feedback[role='alert'] {
+  color: var(--dirty);
+  background: var(--negative-bg);
+}
+
+/* The original transparent Hostelo artwork has a wide margin and a second line of type.
+   Use the script H at its natural proportions beside a live wordmark. */
+.monogram {
+  display: inline-block;
+  height: var(--mark-height);
+  aspect-ratio: 1.25;
+  flex: none;
+  background: var(--bronze);
+  mask: url('/assets/folio.svg') center / contain no-repeat;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s);
+  color: var(--sage);
+}
+
+.p-dialog,
+.p-dialog-header,
+.p-dialog-content,
+.p-dialog-footer,
+.p-datepicker-panel,
+.p-select-overlay,
+.p-multiselect-overlay {
+  background: var(--paper);
+  color: var(--ink);
+}
+.p-dialog,
+.p-datepicker-panel,
+.p-select-overlay,
+.p-multiselect-overlay {
+  border: var(--rule);
+  box-shadow: var(--float);
+  border-radius: var(--radius);
+}
+.p-dialog-mask {
+  background: var(--shade);
+}
+.p-datepicker-panel,
+.p-select-overlay {
+  padding: var(--s);
+}
+.p-datepicker-header {
+  background: var(--paper);
+  border-bottom: var(--rule);
+}
+.p-datepicker-day-selected,
+.p-datepicker-day-selected:hover {
+  background: var(--sage);
+  color: var(--paper);
+}
+.p-datepicker-today .p-datepicker-day:not(.p-datepicker-day-selected) {
+  outline: 1px solid var(--bronze);
+  background: var(--linen);
+  color: var(--ink);
+}
+.p-select-option:hover,
+.p-datepicker-day:not(.p-datepicker-day-selected, .p-disabled):hover {
+  background: var(--stone);
+  color: var(--ink);
+}
+.p-select-option {
+  padding: var(--m) var(--base);
+}
+.eyebrow:before {
+  background: var(--brass);
+}
+.monogram {
+  background: var(--bronze);
+}
+@media (max-width: 80rem) {
+  html:has(.sheet-open),
+  body:has(.sheet-open) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+.catalog .segment .p-datepicker,
+.catalog .segment .p-select {
+  width: 100%;
+  min-width: 0;
+}
+.catalog .segment input.p-inputtext,
+.catalog .segment .p-select,
+.catalog .segment .p-select-label {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+  min-height: 1.8rem;
+  line-height: 1.8rem;
+  box-shadow: none;
+}
+.catalog .segment input::placeholder {
+  color: var(--muted);
+}
+.catalog .segment .p-select-dropdown {
+  width: 1.25rem;
+}
+.p-dialog.room-filters {
+  width: min(94vw, 31rem);
+}
+.p-dialog.room-preview {
+  width: min(94vw, 70rem);
+}
+.room-preview .p-galleria img {
+  height: clamp(19rem, 55vh, 37rem);
+}
+.stay-review .p-galleria img {
+  height: clamp(15rem, 37vh, 26rem);
+}
+.p-dialog-footer {
+  border-top: var(--rule);
+}
+.p-slider {
+  background: var(--stone);
+}
+@media (max-width: 760px) {
+  .room-preview .p-galleria img,
+  .stay-review .p-galleria img {
+    height: 14rem;
+  }
+}
+
+.p-datepicker-panel {
+  max-width: calc(100vw - 1rem);
+}
+.p-datepicker-panel .p-datepicker-day {
+  width: clamp(2rem, 10vw, 2.6rem);
+  height: clamp(2rem, 10vw, 2.6rem);
+  border-radius: var(--radius);
+}
+.p-datepicker-panel .p-datepicker-day-cell {
+  padding: 0;
+}
+.p-datepicker-panel .p-datepicker-header button {
+  border: none;
+}
+.p-datepicker-panel .p-datepicker-day:not(.p-disabled) {
+  font-variant-numeric: tabular-nums;
+}
+.p-datepicker-panel .p-datepicker-day-selected {
+  background: var(--sage);
+  color: var(--paper);
+}
+.p-datepicker-panel .p-datepicker-day.p-disabled {
+  color: var(--muted);
+}
+.p-datepicker-panel .p-datepicker-weekday {
+  color: var(--muted);
+}
+
+.eyebrow + h1 {margin-block:var(--l)}
+@media(max-width:760px){.eyebrow + h1{margin-block:var(--base)}}
+@include layout.apply;
+
+@media(max-width:480px),(max-height:500px) {
+  .stay-calendar.p-datepicker-panel .p-datepicker-day {
+    inline-size:clamp(2rem, 11vw, 2.75rem);
+    block-size:var(--hit);
+  }
+
+  .stay-review .p-dialog-content {
+    scroll-padding-block-end: 5rem;
+  }
+}

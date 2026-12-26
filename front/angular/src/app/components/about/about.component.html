@@ -1,0 +1,31 @@
+<section>
+  <p class="eyebrow">Rooms & facilities</p>
+  <h1>Inside Hostelo</h1>
+  <p>Explore the rooms, dining spaces and amenities before you book.</p>
+  <div class="places">
+    <article *ngFor="let place of facilities; let first = first">
+      <picture class="photo-frame"><img
+        [src]="'assets/photos/' + place.image + '.webp'"
+        [alt]="place.title"
+        [attr.srcset]="
+          'assets/photos/' +
+          place.image +
+          '-sm.webp 480w, assets/photos/' +
+          place.image +
+          '.webp ' +
+          place.width +
+          'w'
+        "
+        [attr.sizes]="first ? '90vw' : '(max-width:720px) 90vw, 43vw'"
+        width="640"
+        height="400"
+        [attr.loading]="first ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="first ? 'high' : 'auto'"
+        decoding="async"
+      /></picture>
+      <h2>{{ place.title }}</h2>
+      <p>{{ place.description }}</p>
+    </article>
+  </div>
+  <a class="action" routerLink="/book">Find a room</a>
+</section>

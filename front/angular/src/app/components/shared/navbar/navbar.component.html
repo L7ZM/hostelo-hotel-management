@@ -1,0 +1,65 @@
+<header [class.sheet-open]="sidebarVisible" (keydown.escape)="closeMenu()">
+  <a
+    class="brand"
+    [routerLink]="userRole === 'staff' ? '/ManageBooking' : '/'"
+    (click)="sidebarVisible = false"
+  >
+    <span class="monogram" aria-hidden="true"></span>Hostelo
+  </a>
+  <button
+    #menu
+    class="toggle"
+    aria-controls="site-nav"
+    [attr.aria-expanded]="sidebarVisible"
+    (click)="toggleSidebar()"
+  >
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path [attr.d]="sidebarVisible ? 'M5 5L19 19M19 5L5 19' : 'M2 8H22M2 16H22'" /></svg
+    >{{ sidebarVisible ? 'Close' : 'Menu' }}
+  </button>
+  <div class="scrim" aria-hidden="true" (click)="closeMenu()"></div>
+  <nav id="site-nav" [class.open]="sidebarVisible" (click)="onNavClick($event)" aria-label="Main">
+    <div class="menu-content">
+      <div class="primary">
+        <ng-container *ngIf="userRole !== 'staff'; else admin">
+          <a routerLink="/book" routerLinkActive="current" ariaCurrentWhenActive="page">Rooms</a>
+          <a routerLink="/about" routerLinkActive="current" ariaCurrentWhenActive="page">Hotel</a>
+          <a routerLink="/tour" routerLinkActive="current" ariaCurrentWhenActive="page">Tour</a>
+          <a routerLink="/contact" routerLinkActive="current" ariaCurrentWhenActive="page">Guest help</a>
+        </ng-container>
+        <ng-template #admin>
+          <a routerLink="/ManageBooking" routerLinkActive="current" ariaCurrentWhenActive="page"
+            >Reservations</a
+          >
+          <a routerLink="/rooms" routerLinkActive="current" ariaCurrentWhenActive="page">Rooms</a>
+          <a routerLink="/customers" routerLinkActive="current" ariaCurrentWhenActive="page"
+            >Customers</a
+          >
+          <a routerLink="/services" routerLinkActive="current" ariaCurrentWhenActive="page">Services</a>
+        </ng-template>
+      </div>
+      <div class="account">
+        <ng-container *ngIf="userRole === 'visitor'; else account">
+          <a class="signin" routerLink="/login">Sign in</a
+          ><a class="action" routerLink="/register">Create account</a>
+        </ng-container>
+        <ng-template #account>
+          <a routerLink="/myBookings" routerLinkActive="current" ariaCurrentWhenActive="page"
+            >My bookings</a
+          >
+          <a routerLink="/profile" routerLinkActive="current" ariaCurrentWhenActive="page"
+            >Profile · {{ fidelityPoints }} pts</a
+          >
+          <button (click)="logout()">Sign out</button>
+        </ng-template>
+      </div>
+    </div>
+  </nav>
+</header>

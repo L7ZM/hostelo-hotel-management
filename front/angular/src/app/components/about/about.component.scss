@@ -1,0 +1,32 @@
+section,
+.booking-container {
+  margin: var(--space) var(--gutter);
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--xxl) var(--l);
+  margin-block: var(--xl);
+}
+img {
+  height: auto;
+  aspect-ratio: 1.6;
+}
+.photo-frame {
+  margin-bottom: var(--l);
+}
+h2 {
+  margin-bottom: var(--s);
+}
+@media (max-width: 720px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
+}
+
+section > p:not(.eyebrow) {font-size:1.125rem;max-width:45ch}
+.places article {display:grid;align-content:start;min-width:0;border-bottom:var(--rule);padding-bottom:var(--l)}
+.places article:first-child{grid-column:1/-1}
+.places article:first-child img {aspect-ratio:2.35}
+.places article p {max-width:50ch}
+@media(max-width:720px){.places{gap:var(--l)}.places article:first-child img{aspect-ratio:1.6}}

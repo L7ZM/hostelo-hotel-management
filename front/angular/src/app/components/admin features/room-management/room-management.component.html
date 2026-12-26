@@ -1,0 +1,104 @@
+<h1 class="workspace-title">Rooms</h1>
+<div class="card">
+  <p-toast position="bottom-right"></p-toast>
+
+  <p-toolbar styleClass="mb-4">
+    <ng-template pTemplate="start">
+      <button pButton pRipple label="New Room" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+    </ng-template>
+  </p-toolbar>
+  <p-confirmDialog></p-confirmDialog>
+  <p-table [value]="rooms" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [rowHover]="true"
+          dataKey="id">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Photos</th>
+        <th>Room number</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-room>
+      <tr>
+        <td data-label="Photos">
+          <p-galleria [value]="room.photos" [showItemNavigators]="(room.photos?.length || 0) > 1" [showThumbnails]="false"
+           [showIndicators]="false" [showIndicatorsOnItem]="true"
+            [containerStyle]="{ 'max-width': '156px' }">
+            <ng-template pTemplate="item" let-photo>
+                <img [src]="'data:image/jpeg;base64,' + photo" alt="Room preview" width="600" height="400" loading="lazy" decoding="async" />
+            </ng-template>
+
+        </p-galleria>
+        </td>
+        <td data-label="Room">{{room.numeroChambre}}</td>
+        <td data-label="Type">{{room.type}}</td>
+        <td data-label="Status"><span class="status" [attr.data-state]="room.etat">{{room.etat === 'DISPONIBLE' ? 'Available' : room.etat === 'EN_ENTRETIEN' ? 'Maintenance' : room.etat}}</span></td>
+        <td data-label="Nightly rate">{{room.prix | currency:'MAD'}}</td>
+        <td data-label="Description">{{room.description}}</td>
+        <td data-label="Actions">
+          <button pButton pRipple aria-label="Edit room" icon="pi pi-pencil" class="p-button-success mr-2" (click)="editRoom(room)"></button>
+          <button pButton pRipple aria-label="Delete room" icon="pi pi-trash" class="p-button-danger" (click)="deleteRoom(room)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog [(visible)]="displayDialog" [style]="{width: '450px'}" header="Room Details" [modal]="true" styleClass="p-fluid">
+  <ng-template pTemplate="content">
+    <div class="field">
+      <label for="numeroChambre">Room number</label>
+      <p-inputNumber inputId="numeroChambre" [(ngModel)]="room.numeroChambre"></p-inputNumber>
+    </div>
+    <div class="field">
+      <label for="type">Type</label>
+      <p-select inputId="type" [options]="typeOptions" [(ngModel)]="room.type" optionLabel="label" optionValue="value" placeholder="Select Type"></p-select>
+    </div>
+    <div class="field">
+      <label for="etat">Status</label>
+      <p-select inputId="etat" [options]="etatOptions" [(ngModel)]="room.etat" optionLabel="label" optionValue="value" placeholder="Select Status"></p-select>
+    </div>
+    <div class="field">
+      <label for="prix">Price</label>
+      <p-inputNumber inputId="prix" [(ngModel)]="room.prix" mode="currency" currency="MAD" ></p-inputNumber>
+    </div>
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea pTextarea id="description" [(ngModel)]="room.description" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="capacity">Maximum guests</label>
+      <input id="capacity" [(ngModel)]="room.capacity" type="number" min="1" max="12">
+    </div>
+    <div class="field">
+      <label for="areaSqm">Area (m²)</label>
+      <input id="areaSqm" [(ngModel)]="room.areaSqm" type="number" min="1" max="9999">
+    </div>
+    <div class="field">
+      <label for="bed">Bed arrangement</label>
+      <input id="bed" [(ngModel)]="room.bed" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="roomView">View</label>
+      <input id="roomView" [(ngModel)]="room.roomView" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="amenities">Amenities, separated by commas</label>
+      <input id="amenities" [(ngModel)]="room.amenities" maxlength="255">
+    </div>
+    <div class="field">
+      <label for="room-photos">Photos · JPEG or PNG, up to six files, 10 MB total</label>
+      <input id="room-photos" type="file" accept="image/jpeg,image/png" multiple (change)="onPhotoSelect($event)">
+      <p *ngIf="!isNew">Leave empty to keep existing photos. New files replace the current set.</p>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text" (click)="displayDialog = false"></button>
+    <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text" (click)="saveRoom()"></button>
+  </ng-template>
+</p-dialog>

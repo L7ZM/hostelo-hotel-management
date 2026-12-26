@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  margin: var(--xl) var(--gutter);
+}
+
+th {
+  min-width: 8rem;
+}
+th:nth-child(n + 4) {
+  min-width: 9rem;
+}
+
+
+.reservation-actions {
+  display: grid;
+  gap: var(--s);
+  min-width: 0;
+  justify-items: start;
+}
+
+.payment-actions, .row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s);
+}
+
+.row-tools button {
+  height: var(--hit);
+}
+
+.payment-actions .status {
+  min-width: 4rem;
+}
+
+.payment-button {
+  min-height: var(--hit);
+  padding-inline: var(--m);
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .reservations td[data-label='Actions'] .reservation-actions {
+    flex: 1 1 100%;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: var(--s);
+    border-top: var(--rule);
+  }
+  .row-tools {
+    justify-self: end;
+    align-self: end;
+  }
+
+  .row-tools:only-child { grid-column: 2; }
+}
+
+@media (max-width: 375px) {
+  .payment-actions { align-items: flex-start; flex-direction: column; }
+}

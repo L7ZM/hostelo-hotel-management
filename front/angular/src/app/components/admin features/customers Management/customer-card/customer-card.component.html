@@ -1,0 +1,23 @@
+<article>
+    <h2 class="customer-name">{{ customer.prenom }} {{ customer.nom }}</h2>
+    <p class="customer-email">{{ customer.email }}</p>
+    <p class="customer-phone">{{ customer.telephone || 'No phone number provided' }}</p>
+
+    <div class="card-footer">
+      <button
+        pButton
+        label="Update"
+        icon="pi pi-pencil"
+        class="p-button-outlined p-button-secondary update-button compact-button"
+        (click)="onUpdate()"
+      ></button>
+      <button
+        pButton
+        label="Delete"
+        icon="pi pi-trash"
+        class="p-button-outlined p-button-danger delete-button compact-button"
+        (click)="onDelete()"
+      ></button>
+    </div>
+
+</article>

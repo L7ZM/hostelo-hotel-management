@@ -1,0 +1,92 @@
+<div class="flex">
+  <!-- Form Section -->
+  <div class="col-6 form-section flex flex-column justify-content-center">
+    <div class="form-container">
+      <div class="text-center">
+        <a routerLink="/" class="d-flex justify-content-center mb-3">
+          <span class="wordmark"><span class="monogram" aria-hidden="true"></span>Hostelo</span>
+        </a>
+        <h1>Welcome back</h1>
+        <p *ngIf="passwordChanged" class="feedback" role="status">Password changed. Sign in with your new password.</p>
+      </div>
+
+      <p-message
+        *ngIf="errorMsg"
+        severity="error"
+        [text]="errorMsg"
+        styleClass="mb-2 w-full"
+      ></p-message>
+
+      <form #form="ngForm" (ngSubmit)="login()">
+        <!-- Email Field -->
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            [(ngModel)]="authenticationRequest.email"
+            id="email"
+            name="email"
+            pInputText
+            placeholder="guest@example.com"
+            type="email"
+            class="w-full"
+            required
+            email
+            #email="ngModel"
+            [ngClass]="{ 'error-border': email.touched && email.invalid }"
+          />
+          <div *ngIf="email.touched && email.invalid" class="error-message">
+            <small *ngIf="email.errors?.['required']">Email is required.</small>
+            <small *ngIf="email.errors?.['email']">Invalid email format.</small>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            [(ngModel)]="authenticationRequest.password"
+            id="password"
+            name="password"
+            pInputText
+            placeholder="Password"
+            type="password" autocomplete="current-password"
+            class="w-full"
+            required
+            minlength="6"
+            #password="ngModel"
+            [ngClass]="{ 'error-border': password.touched && password.invalid }"
+          />
+          <div *ngIf="password.touched && password.invalid" class="error-message">
+            <small *ngIf="password.errors?.['required']">Password is required.</small>
+            <small *ngIf="password.errors?.['minlength']">
+              Password must be at least 6 characters.
+            </small>
+          </div>
+        </div>
+
+        <!-- Login Button -->
+        <button
+          pButton
+          [label]="isLoading ? 'Signing in…' : 'Sign in'"
+          class="w-full"
+          type="submit"
+          [disabled]="form.invalid || isLoading"
+        ></button>
+      </form>
+
+      <!-- Signup Button -->
+      <a class="signup-button" routerLink="/register">
+        Don’t have an account yet? <span>Sign up here!</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Image Section -->
+  <div class="col-6 right-container flex flex-column justify-content-center align-items-center">
+    <img
+      class="background"
+      src="assets/photos/skyline.webp" srcset="assets/photos/skyline-sm.webp 480w, assets/photos/skyline.webp 512w" sizes="50vw" width="720" height="960" loading="eager" fetchpriority="high"
+      alt=""
+    />
+  </div>
+</div>

@@ -1,0 +1,49 @@
+section,
+.booking-container {
+  margin: var(--space) var(--gutter);
+}
+.booking-header,
+.booking-card,
+.info {
+  display: flex;
+  align-items: center;
+  gap: var(--l);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.booking-card {
+  border-top: var(--rule);
+  margin-top: var(--l);
+  padding-block: var(--l);
+}
+.info {
+  flex: 1 1 24rem;
+}
+.details {
+  margin-top: var(--m);
+}
+.facture-header {
+  border-bottom: var(--rule);
+  padding-bottom: var(--m);
+}
+.facture-details p {
+  margin-top: var(--m);
+}
+
+.booking-header h1{margin:0}
+.room-number{font-size:var(--title);color:var(--sage);margin-top:var(--s)}
+.booking-card{gap:var(--space)}
+.details p{display:flex;gap:var(--base);justify-content:space-between}
+.no-bookings{border-block:var(--rule);padding:var(--xxl) 0;margin-top:var(--xl)}
+.info,.text,.details,.booking-card {min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .booking-card,.info{display:grid;grid-template-columns:100%;gap:var(--base)}
+ .room-text{display:flex;align-items:center;gap:var(--m)}
+ .room-number{margin:0;font-size:var(--sub)}
+ .actions{justify-content:start;margin-top:var(--s)}
+ .actions button{flex:auto;padding-inline:var(--m)}
+}
+
+.booking-card .details{display:grid;gap:var(--xs)}
+.facture-details p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s);border-bottom:var(--rule);padding-bottom:var(--m)}
+.no-bookings a{display:inline-block;margin-top:var(--s)}

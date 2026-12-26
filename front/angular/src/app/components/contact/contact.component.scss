@@ -1,0 +1,6 @@
+:host > section{max-width:54rem;margin:var(--space) auto;padding-inline:var(--gutter)}
+.questions{margin-top:var(--xl)}
+.questions section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--l);padding-block:var(--l);border-top:var(--rule)}
+.questions h2{font-size:1.5rem}
+.action{margin-top:var(--l)}
+@media(max-width:680px){.questions section{grid-template-columns:100%;gap:var(--s)}}

@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  margin: 0 var(--gutter);
+}
+.welcome {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  align-items: center;
+  padding: var(--space) 0 var(--xl);
+}
+.copy {
+  padding-right: var(--l);
+  padding-bottom: var(--xl);
+}
+h1 {
+  font-size: var(--hero);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  margin: var(--xl) 0 var(--base);
+}
+em {
+  color: var(--sage);
+  font-weight: 350;
+}
+.intro {
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.links,
+figcaption,
+figcaption span {
+  display: flex;
+  align-items: center;
+}
+.links {
+  margin-top: var(--xl);
+  gap: var(--l);
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.links span {
+  font-size: 1.25rem;
+  margin-left: var(--s);
+}
+.links a:last-child {
+  text-underline-offset: var(--s);
+}
+figure img {
+  height: auto;
+  aspect-ratio: 1.36;
+}
+figcaption {
+  padding-top: var(--s);
+  color: var(--muted);
+  font-size: var(--small);
+}
+figcaption span {
+  gap: var(--s);
+  margin-right: auto;
+}
+b {
+  color: var(--ink);
+}
+button {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  color: var(--sage);
+}
+button:hover {
+  background: var(--stone);
+}
+.discover {
+  border-top: var(--rule);
+  padding: var(--xxl) 0 var(--space);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--l);
+  margin-top: var(--l);
+}
+.tiles a {
+  font: 400 1.5rem var(--display);
+  text-decoration: none;
+  color: var(--ink);
+}
+.tiles a:hover {
+  text-decoration: underline;
+}
+.tiles img {
+  height: auto;
+  aspect-ratio: 1.5;
+}
+.tiles .photo-frame {
+  margin-bottom: var(--base);
+}
+@media (max-width: 840px) {
+  .welcome,
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    padding-right: 0;
+  }
+  h1 {
+    font-size: clamp(3.6rem, 16vw, 5rem);
+    margin-top: var(--l);
+  }
+  .links {
+    gap: var(--base);
+    margin-top: var(--l);
+  }
+  .action {
+    padding-inline: var(--base);
+  }
+  .discover {
+    padding-block: var(--xl);
+  }
+}
+
+@media(max-width:420px){.links{gap:var(--base)}.links .action{padding-inline:var(--m)}}
+
+.welcome figure {min-width:0}
+.discover .tiles a {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s);padding-bottom:var(--m);border-bottom:var(--rule)}
+.discover .photo-frame {grid-column:1/-1;margin-bottom:var(--s)}
+
+@media(max-width:560px){.welcome{padding-top:var(--xl)}.intro{max-width:29ch}}

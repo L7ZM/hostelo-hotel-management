@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/dist
+**/target
+**/.angular
+**/output
+**/.env
+**/.env.*
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/application-local.*
+front/angular/src/assets/_scss
+front/angular/src/assets/js
+front/angular/src/assets/css
+front/angular/src/assets/media

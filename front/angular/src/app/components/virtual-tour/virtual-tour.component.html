@@ -1,0 +1,31 @@
+<section>
+  <p class="eyebrow">Photo tour</p>
+  <h1>A walk through Hostelo</h1>
+  <figure>
+    <picture class="photo-frame"><img
+      [src]="'assets/photos/' + slides[index].file + '.webp'"
+      loading="eager"
+      fetchpriority="high"
+      width="1200"
+      height="630"
+      sizes="90vw"
+      [attr.srcset]="
+        'assets/photos/' +
+        slides[index].file +
+        '-sm.webp 480w, assets/photos/' +
+        slides[index].file +
+        '.webp ' +
+        slides[index].width +
+        'w'
+      "
+      [alt]="slides[index].label"
+    /></picture>
+    <figcaption aria-live="polite">
+      {{ index + 1 }} / {{ slides.length }} · {{ slides[index].label }}
+    </figcaption>
+  </figure>
+  <div>
+    <button (click)="step(-1)">← Previous</button><button (click)="step(1)">Next →</button
+    ><a routerLink="/book" class="action">Find a room</a>
+  </div>
+</section>

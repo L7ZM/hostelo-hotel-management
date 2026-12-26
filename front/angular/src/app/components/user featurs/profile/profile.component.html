@@ -1,0 +1,88 @@
+<section>
+  <header>
+    <p class="eyebrow">{{staff ? 'Staff account' : 'Guest account'}}</p>
+    <h1>Profile</h1>
+    <p class="name">{{saved.prenom}} {{saved.nom}}</p>
+    <p class="account-email">{{saved.email}}</p>
+    <a [routerLink]="staff ? '/ManageBooking' : '/myBookings'">{{staff ? 'Reservations' : 'My bookings'}} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="settings">
+  <form #details="ngForm" (ngSubmit)="details.valid && update()" (input)="notice = ''; error = ''">
+    <fieldset [disabled]="saving">
+      <legend>Personal details</legend>
+      <div class="fields">
+<div class="field prenom">
+  <label for="name">First name </label>
+  <input id="name" name="name" type="text" autocomplete="given-name" [(ngModel)]="userProfile.prenom" required pattern=".*\S.*" maxlength="50" #prenomField="ngModel" />
+  <small role="alert" class="invalid-feedback" *ngIf="prenomField.invalid && (prenomField.touched || details.submitted)">Enter your first name.</small></div>
+<div class="field nom">
+  <label for="last-name">Last name </label>
+  <input id="last-name" name="last-name" type="text" autocomplete="family-name" [(ngModel)]="userProfile.nom" required pattern=".*\S.*" maxlength="50" #nomField="ngModel" />
+  <small role="alert" class="invalid-feedback" *ngIf="nomField.invalid && (nomField.touched || details.submitted)">Enter your last name.</small></div>
+<div class="field email">
+  <label for="email">Email address </label>
+  <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="userProfile.email" email required maxlength="50" #emailField="ngModel" />
+  <small role="alert" class="invalid-feedback" *ngIf="emailField.invalid && (emailField.touched || details.submitted)">Enter a valid email address.</small></div>
+<div class="field telephone">
+  <label for="phone">Phone number <small>Optional</small></label>
+  <input id="phone" name="phone" type="tel" autocomplete="tel" [(ngModel)]="userProfile.telephone" maxlength="40" #telephoneField="ngModel" />
+</div>
+<div class="field dateNaissance">
+  <label for="birth-date">Date of birth <small>Optional</small></label>
+  <input id="birth-date" name="birth-date" type="date" autocomplete="bday" [(ngModel)]="userProfile.dateNaissance"  #dateNaissanceField="ngModel" />
+</div>
+<div class="field adresse">
+  <label for="address">Address <small>Optional · {{userProfile.adresse?.length || 0}}/50</small></label>
+  <input id="address" name="address" type="text" autocomplete="street-address" [(ngModel)]="userProfile.adresse" maxlength="50" #adresseField="ngModel" />
+</div>
+</div>
+  <p class="feedback" role="alert" *ngIf="error">{{error}}</p>
+  <div class="save-row">
+    <button type="submit" class="btn" [disabled]="saving">{{saving && !changingPassword ? 'Saving…' : 'Update'}}</button>
+    <button type="button" class="undo" *ngIf="details.dirty" (click)="resetDetails();details.form.markAsPristine()">Undo edits</button>
+    <span role="status" class="saved">{{notice}}</span>
+  </div>
+  </fieldset></form>
+  <form (ngSubmit)="update(true)">
+    <fieldset [disabled]="saving">
+      <legend>Password</legend>
+      <p id="password-note">
+        Changing your password signs you out on all devices. Use at least 8 characters and up to 72
+        bytes.
+      </p>
+      <div class="fields">
+        <div class="mb-4">
+          <label for="new-password">New password</label>
+          <input
+            id="new-password"
+            name="new-password"
+            autocomplete="new-password"
+            type="password"
+            aria-describedby="password-note"
+            required
+            [(ngModel)]="newPassword"
+          />
+        </div>
+        <div class="mb-4">
+          <label for="confirm-password">Confirm new password</label>
+          <input
+            id="confirm-password"
+            name="confirm-password"
+            autocomplete="new-password"
+            type="password"
+            required
+            [(ngModel)]="confirmPassword"
+          />
+          <p *ngIf="confirmPassword && passwordsMismatch" class="invalid-feedback" role="alert">
+            Passwords do not match.
+          </p>
+        </div>
+      </div>
+      <p class="feedback" role="alert" *ngIf="passwordError">{{passwordError}}</p>
+      <button type="submit" class="btn" [disabled]="saving || !validPassword || passwordsMismatch">
+        {{saving && changingPassword ? 'Changing password…' : 'Change password'}}
+      </button>
+    </fieldset>
+  </form>
+</div>
+</section>

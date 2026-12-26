@@ -1,0 +1,84 @@
+<section class="welcome" aria-labelledby="intro">
+  <div class="copy">
+    <p class="eyebrow">Hotel &amp; Spa</p>
+    <h1 id="intro">Make time<br /><em>for a stay.</em></h1>
+    <p class="intro">
+      Slow mornings in sunlit rooms, afternoons at the spa and a rooftop table at sunset.
+    </p>
+    <div class="links">
+      <a class="action" routerLink="/book">Find a room <span aria-hidden="true">→</span></a>
+      <a routerLink="/tour">Take a tour</a>
+    </div>
+  </div>
+  <figure aria-label="Hotel photographs">
+    <picture class="photo-frame"><img
+      [src]="'assets/photos/' + views[current].file + '.webp'"
+      [attr.srcset]="
+        'assets/photos/' +
+        views[current].file +
+        '-sm.webp 480w, assets/photos/' +
+        views[current].file +
+        '.webp 512w'
+      "
+      sizes="(max-width: 840px) 90vw, 52vw"
+      [alt]="views[current].alt"
+      width="1440"
+      height="1026"
+      loading="eager"
+      fetchpriority="high"
+    /></picture>
+    <figcaption>
+      <span aria-live="polite"
+        ><b>{{ views[current].name }}</b></span
+      >
+      <button
+        aria-label="Previous photograph"
+        (click)="current = (current + views.length - 1) % views.length"
+      >
+        ←
+      </button>
+      <button aria-label="Next photograph" (click)="current = (current + 1) % views.length">→</button>
+    </figcaption>
+  </figure>
+</section>
+<section class="discover">
+  <h2>Explore the hotel</h2>
+  <div class="tiles">
+    <a routerLink="/book"
+      ><picture class="photo-frame"><img
+        src="assets/photos/suite.webp"
+        srcset="assets/photos/suite-sm.webp 480w, assets/photos/suite.webp 512w"
+        sizes="(max-width:760px) 90vw, 29vw"
+        loading="lazy"
+        decoding="async"
+        width="480"
+        height="320"
+        alt=""
+      /></picture>Rooms &amp; suites <span aria-hidden="true">↗</span></a
+    >
+    <a routerLink="/about"
+      ><picture class="photo-frame"><img
+        src="assets/photos/spa.webp"
+        srcset="assets/photos/spa-sm.webp 480w, assets/photos/spa.webp 512w"
+        sizes="(max-width:760px) 90vw, 29vw"
+        loading="lazy"
+        decoding="async"
+        width="480"
+        height="320"
+        alt=""
+      /></picture>Wellness <span aria-hidden="true">↗</span></a
+    >
+    <a routerLink="/about"
+      ><picture class="photo-frame"><img
+        src="assets/photos/food.webp"
+        srcset="assets/photos/food-sm.webp 480w, assets/photos/food.webp 512w"
+        sizes="(max-width:760px) 90vw, 29vw"
+        loading="lazy"
+        decoding="async"
+        width="480"
+        height="320"
+        alt=""
+      /></picture>Dining <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</section>

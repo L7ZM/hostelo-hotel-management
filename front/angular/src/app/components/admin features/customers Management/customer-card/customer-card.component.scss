@@ -1,0 +1,27 @@
+article {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr auto;
+  gap: var(--base);
+  padding: var(--base) 0;
+  align-items: center;
+  border-top: var(--rule);
+  overflow-wrap: anywhere;
+}
+h2 {
+  font: 600 var(--base) var(--ui);
+  letter-spacing: normal;
+}
+.card-footer {
+  display: flex;
+  gap: var(--s);
+  flex-wrap: wrap;
+}
+@media (max-width: 950px) {
+  article {
+    grid-template-columns: 1fr;
+    gap: var(--s);
+  }
+}
+
+article .customer-name{font:500 1.4rem var(--display)}
+@media(max-width:950px){article{padding-block:var(--l)}.card-footer{margin-top:var(--xs)}}

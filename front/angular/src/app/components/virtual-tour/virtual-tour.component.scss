@@ -1,0 +1,41 @@
+section,
+.booking-container {
+  margin: var(--space) var(--gutter);
+}
+img {
+  height: clamp(17rem, 52vw, 65vh);
+}
+figcaption {
+  margin-block: var(--base);
+  color: var(--muted);
+}
+div {
+  display: flex;
+  gap: var(--l);
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: var(--rule);
+  padding-top: var(--l);
+}
+button {
+  min-height: 44px;
+}
+button:hover {
+  text-decoration: underline;
+}
+.action {
+  margin-left: auto;
+}
+
+@media(max-width:480px){
+ div{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--m)}
+ .action{grid-column:1/-1;width:100%}
+ img{height:auto;aspect-ratio:1.12}
+}
+
+section {max-width:76rem;margin-inline:auto;padding-inline:var(--gutter)}
+figure {background:var(--stone)}
+figcaption {margin:0;padding:var(--m) var(--base)}
+div {margin-top:var(--base)}
+div button {padding-inline:var(--base);border:var(--rule);border-radius:var(--radius)}
+div button:hover {background:var(--stone);text-decoration:none}

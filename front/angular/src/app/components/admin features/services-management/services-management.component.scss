@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  margin: var(--xl) var(--gutter);
+}
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--base);
+  flex-wrap: wrap;
+  margin-bottom: var(--l);
+}
+
+.block-header .workspace-title{margin-block:var(--s)}
+@media(max-width:540px){.block-header{align-items:start}.block-options{width:100%}.block-options .btn{width:100%}}

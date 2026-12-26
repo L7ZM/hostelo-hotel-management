@@ -1,0 +1,139 @@
+<div class="card reservations">
+  <p-confirmDialog></p-confirmDialog>
+  <p-table
+    [value]="reservations"
+    dataKey="id"
+    [rows]="10"
+    [paginator]="true"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [globalFilterFields]="['numeroChambre', 'dateDebut', 'dateFin', 'status']"
+  >
+    <ng-template pTemplate="caption">
+      <h1 class="workspace-title">Reservations</h1>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>
+          <div class="flex align-items-center">
+            Room
+            <p-columnFilter type="text" field="numeroChambre" display="menu"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="flex align-items-center">
+            First name
+            <p-columnFilter type="text" field="prenom" display="menu"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="flex align-items-center">
+            Last name
+            <p-columnFilter type="text" field="nom" display="menu"></p-columnFilter>
+          </div>
+        </th>
+        <th>
+          <div class="flex align-items-center">Check-in</div>
+        </th>
+        <th>
+          <div class="flex align-items-center">Check-out</div>
+        </th>
+        <th>
+          <div class="flex align-items-center">Additional services</div>
+        </th>
+        <th>
+          <div class="flex align-items-center">Status</div>
+        </th>
+        <th>
+          <div class="flex align-items-center">Actions</div>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-reservation>
+      <tr>
+        <td data-label="Room">{{ reservation.numeroChambre }}</td>
+        <td data-label="First name">{{ reservation.prenom }}</td>
+        <td data-label="Last name">{{ reservation.nom }}</td>
+        <td data-label="Check-in">{{ reservation.dateDebut | date: 'dd/MM/yyyy' }}</td>
+        <td data-label="Check-out">{{ reservation.dateFin | date: 'dd/MM/yyyy' }}</td>
+        <td data-label="Extras">
+          <span *ngIf="reservation.services?.length; else noServices">
+            {{ reservation.services.join(' , ') }}
+          </span>
+          <ng-template #noServices>
+            <span>No additional services</span>
+          </ng-template>
+        </td>
+        <td data-label="Status">
+          <p-tag
+            *ngIf="reservation.status"
+            [value]="reservation.status === 'CONFIRMEE' ? 'Confirmed' : 'Pending'"
+            [severity]="getSeverity(reservation.status)"
+          >
+          </p-tag>
+        </td>
+        <td data-label="Actions">
+          <div class="reservation-actions">
+            <div class="payment-actions" *ngIf="reservation.status === 'CONFIRMEE'">
+              <ng-container *ngIf="invoices.get(reservation.id) as invoice; else invoiceStatus">
+                <span class="status" [class.confirmed]="invoice.etatPaiement === 'PAID'">
+                  {{ invoice.etatPaiement === 'PAID' ? 'Paid' : 'Unpaid' }}
+                </span>
+                <button
+                  *ngIf="invoice.etatPaiement === 'NOT_PAID'"
+                  class="btn payment-button"
+                  type="button"
+                  [disabled]="markingPaid.has(reservation.id)"
+                  (click)="confirmPayment(reservation)"
+                >{{ markingPaid.has(reservation.id) ? 'Saving…' : 'Mark paid' }}</button>
+              </ng-container>
+              <ng-template #invoiceStatus>
+                <button *ngIf="invoices.has(reservation.id); else checkingInvoice"
+                  type="button" class="btn btn-alt-secondary" (click)="loadInvoices()">Retry invoice</button>
+                <ng-template #checkingInvoice><span>Checking invoice…</span></ng-template>
+              </ng-template>
+            </div>
+            <div class="row-tools">
+              <button
+                pButton
+                pRipple
+                *ngIf="reservation.status === 'EN_ATTENTE'"
+                aria-label="Confirm reservation"
+                icon="pi pi-check"
+                class="p-button-outlined"
+                (click)="validateReservation(reservation)"
+              ></button>
+              <button
+                pButton
+                pRipple
+                *ngIf="reservation.status === 'CONFIRMEE'"
+                aria-label="Download invoice"
+                (click)="downloadInvoice(reservation.id)"
+                icon="pi pi-file-pdf"
+                class="p-button-success p-button-outlined"
+              ></button>
+              <button
+                pButton
+                pRipple
+                aria-label="Cancel reservation"
+                icon="pi pi-trash"
+                class="p-button-danger p-button-outlined"
+                (click)="deleteReservation(reservation)"
+              ></button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8">No bookings found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-toast position="bottom-right" />

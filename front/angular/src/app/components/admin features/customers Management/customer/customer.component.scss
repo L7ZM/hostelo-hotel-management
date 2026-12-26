@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  margin: var(--xl) var(--gutter);
+}
+.customer-cards-container {
+  display: block;
+  margin-top: var(--xl);
+}
+
+.create-button-container{border-bottom:var(--rule);padding-bottom:var(--l)}
+.customer-cards-container{margin-top:var(--s)}

@@ -1,0 +1,108 @@
+<div class="room-details">
+  <div>
+    <p-galleria
+      *ngIf="room.photos?.length"
+      [value]="room.photos"
+      [showThumbnails]="false"
+      [showItemNavigators]="room.photos.length > 1"
+    >
+      <ng-template pTemplate="item" let-photo>
+        <img
+          [src]="'data:image/jpeg;base64,' + photo"
+          alt="Selected room"
+          width="600"
+          height="400"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </ng-template>
+    </p-galleria>
+
+    <!-- Room Details Section -->
+    <div class="room-info">
+      <h2 class="room-title">{{ room.numeroChambre }} - {{ room.type }}</h2>
+      <p class="room-description">
+        {{ room.description || 'No description available.' }}
+      </p>
+      <p class="room-price"><strong>Price:</strong> {{ room.prix }} MAD / night</p>
+    </div>
+
+    <p>
+      {{ room.bed }} <span *ngIf="room.areaSqm">· {{ room.areaSqm }} m²</span>
+      <span *ngIf="room.roomView">· {{ room.roomView }}</span>
+    </p>
+    <p>{{ room.amenities }}</p>
+  </div>
+  <div>
+    <h3>Stay summary</h3>
+    <div class="date-container">
+      <p><strong>Check-in</strong> {{ dateFrom | date: 'dd MMM yyyy' }}</p>
+      <p><strong>Check-out</strong> {{ dateTo | date: 'dd MMM yyyy' }}</p>
+      <p>{{ guests }} {{ guests === 1 ? 'guest' : 'guests' }}</p>
+      <p>
+        {{ totalDays }} × {{ room.prix }} MAD
+        <strong>{{ totalDays * room.prix | number: '1.0-2' }} MAD</strong>
+      </p>
+      <p *ngFor="let extra of selectedServices">
+        {{ extra.nomService }} × {{ totalDays }}
+        <strong>{{ extra.prix * totalDays | number: '1.0-2' }} MAD</strong>
+      </p>
+    </div>
+
+    <!-- Select Services -->
+    <div class="service-selection">
+      <div *ngFor="let service of services" class="service-item">
+        <label
+          ><input
+            type="checkbox"
+            [checked]="selectedServicesMap.get(service.nomService)"
+            [disabled]="service.isRequired"
+            (change)="updatePrice(service)"
+          />
+          {{ service.nomService }} · {{ service.prix }} MAD per night
+        </label>
+      </div>
+    </div>
+    <div *ngIf="fidelityPoints >= 50" class="points-selection">
+      <h3>Available points: {{ fidelityPoints }}</h3>
+
+      <label for="applyPoints">
+        <input
+          type="checkbox"
+          id="applyPoints"
+          [checked]="applyPoints"
+          (change)="onApplyPointsChange($event)"
+        />
+        Apply points
+      </label>
+
+      <p>For 50 points: 50% discount</p>
+    </div>
+    <!-- Total Price Section -->
+    <div class="total-price">
+      <h3>
+        Total <span class="price-amount">{{ totalPrice | number: '1.0-2' }} MAD</span>
+      </h3>
+    </div>
+    <p *ngIf="applyPoints">After loyalty discount · {{ finalPrice | number: '1.2-2' }} MAD</p>
+  </div>
+</div>
+<!-- Dialog Footer -->
+<div class="dialog-footer">
+  <button
+    pButton
+    label="Close"
+    icon="pi pi-times"
+    (click)="closeDialog()"
+    class="p-button-text"
+  ></button>
+  <button
+    pButton
+    [disabled]="saving || !ready"
+    [label]="saving ? 'Booking…' : 'Confirm booking'"
+    (click)="reserveRoom()"
+    icon="pi pi-check"
+    class="p-button-primary"
+  ></button>
+  <p-toast></p-toast>
+</div>

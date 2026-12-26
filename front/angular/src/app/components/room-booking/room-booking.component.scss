@@ -1,0 +1,93 @@
+section,
+.booking-container {
+  margin: var(--space) var(--gutter);
+}
+.catalog {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--l);
+}
+.price-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base);
+}
+.hotel-card {
+  cursor: pointer;
+}
+.details-link {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.more {
+  color: var(--sage);
+  border-bottom: 1px solid var(--brass);
+  margin-bottom: var(--l);
+}
+.results {
+  margin-top: var(--xl);
+}
+.hotel-card {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: var(--xl);
+  padding-block: var(--xl);
+  border-top: var(--rule);
+  align-items: center;
+}
+.hotel-left,
+.hotel-right {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.no-photo-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  background: var(--stone);
+}
+.room-type {
+  font-size: var(--label);
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  margin-top: var(--xs);
+}
+.description {
+  margin-block: var(--base);
+}
+.price-section {
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--base);
+  border-top: var(--rule);
+}
+.price {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+@media (max-width: 720px) {
+  .hotel-card {
+    grid-template-columns: 100%;
+    gap: var(--l);
+  }
+  .catalog {
+    padding-inline: var(--base);
+  }
+  .searchbar > div {
+    flex-basis: 100%;
+  }
+  .searchbar button {
+    flex: auto;
+    padding-inline: var(--m);
+  }
+}
+
+.results{padding-bottom:var(--m);font-weight:600}
+.hotel-card .more {min-height:var(--hit);border:0;text-decoration:underline;text-underline-offset:var(--xs)}
+.hotel-card .room-type {letter-spacing:.075em}
+@media(max-width:540px){
+  .hotel-card{gap:var(--base)}
+  .price-section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s)}
+  .price-section .book{padding-inline:var(--m)}
+}

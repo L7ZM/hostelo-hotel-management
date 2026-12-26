@@ -1,0 +1,6 @@
+/* Shared account layout lives in styles.scss. */
+
+.form-container {max-width:25rem}
+.form-container form {border-top:var(--rule);padding-top:var(--l)}
+.form-section h1 {font-size:var(--title);margin-bottom:var(--l)}
+@media(max-width:760px){.form-section{min-height:0;padding-block:var(--xxl)}}
