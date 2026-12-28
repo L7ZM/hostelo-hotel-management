@@ -1,12 +1,22 @@
-# Hostelo Portfolio Demo
+# Hostelo Hotel Management
 
-Hostelo is my personal full-stack project for a fictional boutique hotel. I built it with Angular, Spring Boot, and PostgreSQL to explore how room search, reservations, guest accounts, and invoicing fit together. This repository includes the live demo and documents the AI-assisted redesign and engineering improvements.
+Hostelo is my personal full-stack project for a fictional boutique hotel. I built it with Angular, Spring Boot, and PostgreSQL to explore how room search, reservations, guest accounts, and invoicing fit together. The screenshots below show the reservation and invoice workflows. The repository also documents the AI-assisted redesign and engineering improvements.
 
-## Try the demo
+## Screenshots
 
-[Open the live Hostelo demo](https://autopilot-pawing-transform.ngrok-free.dev/)
+### Staff reservations
 
-The demo runs on Wispbyte Free with a dedicated Neon PostgreSQL database. Its assigned ngrok HTTPS address stays the same after a restart. On a first visit, ngrok may show a **Visit Site** screen. Use fictional details when creating a guest account. Confirmations, invoices, and payment status are simulated. Staff credentials are issued privately.
+![Staff reservations table showing confirmed bookings with separate paid and unpaid states](docs/screenshots/staff-reservations.png)
+
+### Mobile invoice and payment
+
+| Guest invoice | Staff payment |
+| --- | --- |
+| <img src="docs/screenshots/mobile-invoice.png" alt="Invoice details in the mobile guest account" width="280"> | <img src="docs/screenshots/mobile-payment.png" alt="Mark paid action on a confirmed reservation on mobile" width="280"> |
+
+The screenshots use fictional bookings. You can reproduce the workflows with the [local setup](#run-locally).
+
+## Walkthrough
 
 ### Guest walkthrough
 
@@ -17,7 +27,7 @@ The demo runs on Wispbyte Free with a dedicated Neon PostgreSQL database. Its as
 
 ### Staff walkthrough
 
-Sign in with the private staff account and open **Reservations**. Confirm a pending request to issue its invoice. Use **Mark paid** to record a simulated offline payment and **Download invoice** to export the PDF. The staff navigation also provides room, customer, and service management.
+Sign in with the local staff account and open **Reservations**. Confirm a pending request to issue its invoice. Use **Mark paid** to record a simulated offline payment and **Download invoice** to export the PDF. The staff navigation also provides room, customer, and service management.
 
 ## Before and after
 
@@ -39,8 +49,8 @@ The [visual comparison](docs/before-after.svg) shows the earlier local baseline 
 | --- | --- |
 | Angular and TypeScript | Guest room search and booking, profile, invoices, and staff operations. The hosting build calls Spring Boot on the same origin. |
 | Spring Boot and Spring Security | REST API, session authentication, guest and staff authorization, reservation validation, and invoice generation. |
-| PostgreSQL on Neon | Rooms, users, availability, extras, reservations, invoices, and payment state. The Java client verifies both the certificate and hostname. |
-| Wispbyte | Runs the packaged application on Java 21. Spring Boot serves the compiled Angular app and API from the same JAR. |
+| PostgreSQL | Rooms, users, availability, extras, reservations, invoices, and payment state. |
+| Java 21 runtime | Spring Boot can serve the compiled Angular app and API from the same JAR. |
 
 The guest submits a pending reservation. A staff member confirms it, which issues an invoice. Confirmation and payment are separate actions. Staff can record payment and download the PDF. Guests can see invoice details for their own reservations.
 
@@ -52,7 +62,7 @@ The guest submits a pending reservation. A staff member confirms it, which issue
 - **Keep the deployable demo self-contained.** The hosting build serves Angular and Spring Boot from one origin. The readiness check at `/healthz` verifies a real database query before the service is considered available.
 - **Make the redesign usable at narrow widths.** The booking and staff views preserve readable labels, reachable actions, and room image space on small screens. Local images use responsive formats and below-the-fold loading.
 
-### Live verification
+### Browser verification
 
 On December 26, 2026, the HTTPS deployment passed a date-based availability search, fictional guest registration and sign-in, reservation submission, and staff confirmation in the browser. The guest could retrieve the issued invoice, and the staff PDF opened in Chrome. The invoice remained unpaid after confirmation, as expected. These checks used fictional data only.
 
@@ -74,11 +84,9 @@ Choose a temporary staff password when prompted. Open [the local app](http://loc
 
 ## Deployment
 
-The live demo uses the [Wispbyte launcher](start-hostelo.sh). It downloads the release JAR on first start, checks its SHA-256 digest, reads deployment secrets from the server environment file, and starts the app with a constrained Java heap. Keep the database connection string, JWT secret, and seed passwords in the hosting dashboard. Use the dedicated demo database so the seed cannot affect real property data.
+The [optional hosting launcher](start-hostelo.sh) downloads the release JAR, verifies its SHA-256 digest, and starts it with a constrained Java heap. Use a separate database for fictional seed data.
 
-For the free HTTPS endpoint, the launcher reads `NGROK_AUTHTOKEN` from the private Wispbyte environment file and `HOSTELO_NGROK_URL` from the startup configuration. Set the URL to the development domain assigned to your ngrok account. The agent reconnects to that address after Wispbyte restarts and forwards traffic to Hostelo on loopback. Wait for `/healthz` to return HTTP 200 before starting a walkthrough. The address stays assigned to the account, while availability still depends on Wispbyte, Neon, ngrok quotas, and the free host's periodic login requirement.
-
-The repository also includes a Docker build and an optional Render Blueprint. The [deployment guide](docs/deploy-demo.md) covers that configuration, database settings, seed behavior, and local and hosted browser checks.
+The repository includes a Docker build and an optional Render Blueprint. The [deployment guide](docs/deploy-demo.md) covers that configuration, database settings, seed behavior, and local and hosted browser checks.
 
 ## Repository guide
 
